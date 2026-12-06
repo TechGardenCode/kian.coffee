@@ -26,11 +26,6 @@ const ALLOWED_HOSTS = (process.env['NG_ALLOWED_HOSTS']?.split(',').map((s) => s.
 
 const angularApp = new AngularNodeAppEngine({ allowedHosts: ALLOWED_HOSTS });
 
-const OPENPANEL_HOST = process.env['OPENPANEL_HOST'] ?? 'openpanel.techgarden.gg';
-const GLITCHTIP_HOST = process.env['GLITCHTIP_HOST'] ?? 'glitchtip.techgarden.gg';
-const GLITCHTIP_DSN = process.env['GLITCHTIP_DSN'] ?? '';
-const GLITCHTIP_PUBLIC_KEY = parseDsnPublicKey(GLITCHTIP_DSN);
-
 const SECURITY_HEADERS: Record<string, string> = {
   'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
   'X-Content-Type-Options': 'nosniff',
@@ -63,75 +58,19 @@ app.get('/health', (_, res) => {
   res.json({ status: 'ok' });
 });
 
-// Runtime config script — equivalent of the old envsubst step. The browser
-// bootstrap (index.html) reads window.__ENV from this file.
-app.get('/runtime-config.js', (_, res) => {
-  const env = {
-    OPENPANEL_CLIENT_ID: process.env['OPENPANEL_CLIENT_ID'] ?? '',
-    GLITCHTIP_DSN,
-    APP_ENV: process.env['APP_ENV'] ?? 'unknown',
-  };
-  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store');
-  res.send(`window.__ENV = ${JSON.stringify(env)};\n`);
-});
-
-// Telemetry tunnels: same-origin proxies so cross-origin CSP stays tight and
-// ad-blockers can't take down analytics. http-proxy is the bare minimum we
-// need for header rewriting (X-Sentry-Auth injection).
-const telemetryProxy = httpProxy.createProxyServer({
+// Local-dev proxy: forwards to LOCAL_API_PROXY_TARGET (see below).
+const apiProxy = httpProxy.createProxyServer({
   changeOrigin: true,
   secure: true,
   xfwd: true,
 });
 
-telemetryProxy.on('error', (err, _req, res) => {
-  console.error('[telemetry-proxy]', err);
+apiProxy.on('error', (err, _req, res) => {
+  console.error('[api-proxy]', err);
   if (res && 'writeHead' in res && !res.headersSent) {
     res.writeHead(502, { 'Content-Type': 'text/plain' });
     res.end('Bad Gateway');
   }
-});
-
-// /api/op/op1.js → upstream /op1.js (vendor canonical script path).
-// Exact match wins over the /api/op/* prefix below regardless of order.
-app.get('/api/op/op1.js', (req, res) => {
-  req.url = '/op1.js';
-  telemetryProxy.web(req, res, {
-    target: `https://${OPENPANEL_HOST}`,
-    headers: { Host: OPENPANEL_HOST },
-  });
-});
-
-// /api/op/<rest> → upstream /api/<rest>. express strips the mount path, so
-// we re-prefix /api onto req.url before proxying.
-app.use('/api/op', (req, res) => {
-  req.url = '/api' + req.url;
-  telemetryProxy.web(req, res, {
-    target: `https://${OPENPANEL_HOST}`,
-    headers: { Host: OPENPANEL_HOST },
-  });
-});
-
-// /api/gt/:projectId/envelope → upstream /api/:projectId/envelope/ (note trailing
-// slash in upstream path) with X-Sentry-Auth re-injected. The Sentry browser
-// SDK strips that header when using `tunnel:`, but GlitchTip 403s without it.
-app.use('/api/gt/:projectId/envelope', (req, res) => {
-  const projectId = (req.params as { projectId?: string }).projectId;
-  if (!projectId || !/^\d+$/.test(projectId)) {
-    res.status(400).end('Bad Request');
-    return;
-  }
-  req.url = `/api/${projectId}/envelope/`;
-  const headers: Record<string, string> = { Host: GLITCHTIP_HOST };
-  if (GLITCHTIP_PUBLIC_KEY) {
-    headers['X-Sentry-Auth'] =
-      `Sentry sentry_version=7,sentry_key=${GLITCHTIP_PUBLIC_KEY},sentry_client=kian-coffee-tunnel/1.0`;
-  }
-  telemetryProxy.web(req, res, {
-    target: `https://${GLITCHTIP_HOST}`,
-    headers,
-  });
 });
 
 // Local-dev only: when LOCAL_API_PROXY_TARGET is set, forward the blog-API
@@ -147,7 +86,7 @@ if (LOCAL_API_PROXY_TARGET) {
     // /api/posts/?foo, which Spring 404s.
     const rest = req.url.replace(/^\/(?=\?|$)/, '');
     req.url = mount + rest;
-    telemetryProxy.web(req, res, {
+    apiProxy.web(req, res, {
       target: LOCAL_API_PROXY_TARGET,
       headers: { Host: upstreamHost },
     });
@@ -156,7 +95,7 @@ if (LOCAL_API_PROXY_TARGET) {
   app.use('/api/media', proxyWithMount('/api/media'));
   app.use('/feed', proxyWithMount('/feed'));
   app.get('/sitemap.xml', (req, res) => {
-    telemetryProxy.web(req, res, {
+    apiProxy.web(req, res, {
       target: LOCAL_API_PROXY_TARGET,
       headers: { Host: upstreamHost },
     });
@@ -198,9 +137,3 @@ if (isMainModule(import.meta.url)) {
 }
 
 export default createNodeRequestHandler(app);
-
-function parseDsnPublicKey(dsn: string): string {
-  if (!dsn) return '';
-  const match = dsn.match(/^https?:\/\/([^@]+)@/);
-  return match ? match[1] : '';
-}

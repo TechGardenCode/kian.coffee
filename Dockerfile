@@ -7,9 +7,9 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-# Runtime: Node SSR. Replaces the prior nginx stage. Telemetry proxies
-# (OpenPanel, GlitchTip), runtime-config injection, security headers, and
-# the /health probe all live in src/server.ts now.
+# Runtime: Node SSR. Replaces the prior nginx stage. Security headers,
+# the /health probe, and the optional local-dev API proxy all live in
+# src/server.ts.
 FROM node:22-alpine AS runtime
 
 ENV NODE_ENV=production \
