@@ -36,7 +36,7 @@ import { USES } from '../../content/uses';
           <span class="text-accent">reach for.</span>
         </h1>
         <p appReveal class="max-w-2xl font-sans text-lg leading-relaxed text-ink-700 dark:text-taupe">
-          Editor, desk, rack, terminal, espresso bar. Nothing aspirational on
+          Editor, rack and terminal. Nothing aspirational on
           this page. Just what's in daily rotation. Updated when something
           changes, which is rarer than you'd think.
         </p>
@@ -86,7 +86,7 @@ export class UsesComponent implements OnInit {
     this.seo.apply({
       title: 'Uses',
       description:
-        'What I actually use day-to-day. Editor, hardware, homelab rack, terminal tools, coffee setup.',
+        'What I actually use day to day: editor, homelab hardware and terminal tools.',
       path: '/uses',
     });
   }

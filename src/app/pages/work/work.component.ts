@@ -9,6 +9,7 @@ import {
 import { RevealDirective } from '../../shared/motion/reveal.directive';
 import { EyebrowComponent } from '../../shared/ui/eyebrow.component';
 import { LinkArrowComponent } from '../../shared/ui/link-arrow.component';
+import { ChipComponent } from '../../shared/ui/chip.component';
 import { SeoService } from '../../shared/seo/seo.service';
 import { WORK } from '../../content/work';
 
@@ -21,6 +22,7 @@ import { WORK } from '../../content/work';
     RevealDirective,
     EyebrowComponent,
     LinkArrowComponent,
+    ChipComponent,
     KcPageMarketing,
     KcPageHero,
     KcPageSection,
@@ -49,6 +51,35 @@ import { WORK } from '../../content/work';
             <div class="label-sm text-ink-500 dark:text-taupe-dim">
               {{ role.title }}
             </div>
+            @if (role.scope) {
+              <p class="mt-2 max-w-prose font-sans text-body-md leading-relaxed text-ink-700 dark:text-taupe">
+                {{ role.scope }}
+              </p>
+            }
+            @if (role.problems?.length) {
+              <h3 class="mt-4 label text-ink-700 dark:text-taupe">Problems</h3>
+              <ul class="flex max-w-prose list-disc flex-col gap-1 pl-5 font-sans text-body-md text-ink-700 dark:text-taupe">
+                @for (p of role.problems; track p) { <li>{{ p }}</li> }
+              </ul>
+            }
+            @if (role.decisions?.length) {
+              <h3 class="mt-4 label text-ink-700 dark:text-taupe">Decisions</h3>
+              <ul class="flex max-w-prose list-disc flex-col gap-1 pl-5 font-sans text-body-md text-ink-700 dark:text-taupe">
+                @for (d of role.decisions; track d) { <li>{{ d }}</li> }
+              </ul>
+            }
+            @if (role.skills?.length) {
+              <div class="mt-4 flex flex-wrap gap-2">
+                @for (skill of role.skills; track skill) { <app-chip>{{ skill }}</app-chip> }
+              </div>
+            }
+            @if (role.refs?.length) {
+              <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                @for (ref of role.refs; track ref.href) {
+                  <app-link-arrow [href]="ref.href" [external]="true">{{ ref.label }}</app-link-arrow>
+                }
+              </div>
+            }
           </article>
         }
       </kc-page-section>
