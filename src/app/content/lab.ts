@@ -14,65 +14,58 @@ export interface LabPrinciple {
   readonly body: string;
 }
 
-// Counts are derivable from repo state — the lab page doesn't surface
-// operational detail (IPs, CIDRs, AZ codes, repo paths) on purpose.
+// Plain facts, not boasts. No IPs, host names, site codes or repo paths on
+// purpose: the public page shows design, not topology.
 export const LAB_STATS: readonly LabStat[] = [
-  { value: '3', label: 'Talos clusters today — core · dev · prod (4th planned for second AZ)' },
-  { value: '9', label: 'Kubernetes nodes today — 12 once the second AZ is up' },
-  { value: '3', label: 'bare-metal EliteDesks running prod (+3 more planned for the second AZ)' },
-  { value: '3', label: 'Technitium DNS instances behind a VIP' },
-  { value: '13', label: 'Ansible-managed Linux hosts' },
-  { value: '6', label: 'VLANs — mgmt · trusted · DMZ · IoT · guest · clients' },
+  { value: '2', label: 'sites, joined by a site-to-site VPN' },
+  { value: '4', label: 'Talos Kubernetes clusters: core, dev, and a prod at each site' },
+  { value: '1', label: 'git repo that every cluster syncs from' },
+  { value: '0', label: 'inbound ports open for web traffic' },
 ];
 
 export const LAB_PRINCIPLES: readonly LabPrinciple[] = [
   {
-    title: 'Hardware redundancy',
-    body: 'Every Talos cluster runs a three-node etcd quorum. Three Technitium DNS instances sit behind a keepalived VIP with AXFR replication. Storage replication and LGTM HA aren’t there yet — the HA diagram below shows where each one stands.',
+    title: 'Git is the only way in',
+    body: 'Every change to a cluster is a commit, and ArgoCD applies it. Image tags are moved by one bot that reconciles every app from its repo, so two deploys can never race each other. Dev updates on its own; prod moves only when I merge a promotion PR. The cost is that a quick fix still needs a PR. I decided that was the point.',
   },
   {
-    title: 'High availability',
-    body: 'Services self-heal through Kubernetes. The edge is split: internal and public traffic land on separate Envoy Gateways, each with its own IPs and policies. Per-cluster Cloudflare tunnels run two replicas. Private PKI and observability are still single-instance, and both are queued for HA work.',
+    title: 'A second site that can take over',
+    body: 'The second site runs its own prod cluster, and this site is served from both. A small cloud server takes public traffic when home goes dark, and I have tested that failover rather than assumed it. I picked a standby over one cluster stretched across two sites: a stretched cluster turns a slow VPN link into an outage.',
   },
   {
-    title: 'GitOps all the way down',
-    body: 'Every change is a commit. ArgoCD reconciles workloads, Talos holds cluster state, Ansible holds host state. Rollbacks are a git revert and a webhook. Production promotions go through an auto-generated PR that a human still has to merge.',
+    title: 'Data lives in apps that copy themselves',
+    body: 'Databases keep their own replicas, and they are moving onto local disks one cluster at a time. Kubernetes only runs apps that can copy their own data. Anything that can’t lives on a VM managed by Ansible. I looked at distributed storage and said no: it adds a system to babysit, and what it protects against was already handled. Backups leave the building every night, pulled by the other site so a compromised host can’t delete them.',
   },
   {
-    title: 'Multi-AZ by design',
-    body: 'A second AZ is wired up over a UniFi site-to-site VPN. The hardware is mid-move between sites right now, so production is on one AZ until it lands. DNS zones, cluster naming, and storage all already assume a second site, so adding it back is an addition rather than a rewrite.',
+    title: 'Updates that undo themselves',
+    body: 'Hosts outside Kubernetes (DNS, the reverse proxy, game servers) pick up new versions when a change merges, check that they still work, and roll back on their own if not. Failures ping me in Discord. Updates I have to remember to do don’t happen, so the goal is that nothing depends on me remembering.',
   },
 ];
 
 export const LAB_STACK: readonly LabStackGroup[] = [
   {
-    heading: 'Infrastructure',
-    note: 'Physical hosts, hypervisor, networking',
+    heading: 'Hardware',
+    note: 'Small, quiet, and mostly second-hand',
     items: [
-      'HP EliteDesk (×3, bare-metal prod)',
-      'Minisforum HX90 / BD795i (×3, Proxmox)',
-      'Raspberry Pi 5 (×2)',
-      'TrueNAS (×2)',
-      'VLAN segmentation',
+      'HP EliteDesk (bare-metal prod)',
+      'Minisforum mini PCs (Proxmox)',
+      'Dell PowerEdge (second site)',
+      'Raspberry Pi',
+      'TrueNAS, one per site',
+      'UniFi networking',
     ],
   },
   {
     heading: 'Operating system + Kubernetes',
-    note: 'Immutable OS, 3 Talos clusters, MetalLB L2',
-    items: [
-      'Talos Linux',
-      'Kubernetes',
-      'MetalLB',
-      'Envoy Gateway',
-      'Gateway API',
-    ],
+    note: 'Immutable OS, no SSH into nodes',
+    items: ['Talos Linux', 'Kubernetes', 'Proxmox', 'MetalLB', 'Envoy Gateway', 'Gateway API'],
   },
   {
     heading: 'Platform services',
-    note: 'The cloud-native plane that ties it all together',
+    note: 'What every app gets without asking',
     items: [
       'ArgoCD',
-      'Argo Workflows',
+      'Keycloak',
       'cert-manager',
       'external-dns',
       'Technitium DNS',
@@ -80,39 +73,21 @@ export const LAB_STACK: readonly LabStackGroup[] = [
       'Dragonfly',
       'External Secrets Operator',
       'Bitwarden Secrets Manager',
-      'Reloader',
     ],
   },
   {
     heading: 'Observability',
-    note: 'LGTM stack, self-hosted',
-    items: [
-      'Grafana',
-      'Loki',
-      'Tempo',
-      'Mimir',
-      'Grafana Alloy',
-      'Prometheus Operator',
-    ],
+    note: 'One app I built, on open standards',
+    items: ['Overwatch', 'OpenTelemetry Collector', 'ClickHouse', 'Discord alerts'],
   },
   {
-    heading: 'Delivery pipeline',
-    note: 'GitOps end-to-end, PRs promote dev → prod',
-    items: [
-      'GitHub Actions',
-      'ghcr.io',
-      'auto-promoted image tags',
-      'Renovate',
-    ],
+    heading: 'Delivery',
+    note: 'Push the app repo, merge to promote',
+    items: ['GitHub Actions', 'ghcr.io', 'GitHub App reconciler', 'Renovate', 'Ansible'],
   },
   {
     heading: 'Apps running here',
-    note: 'Workloads shipped from personal repos',
-    items: [
-      'kian.coffee',
-      'techgarden.gg',
-      'Hausparty',
-      'Pelican + Wings (game servers)',
-    ],
+    note: 'Shipped from my own repos',
+    items: ['kian.coffee', 'Hausparty', 'Overwatch', 'Pelican + Wings (game servers)'],
   },
 ];

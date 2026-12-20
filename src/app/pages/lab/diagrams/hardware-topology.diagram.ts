@@ -53,28 +53,28 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       <text x="88" y="100" font-family="var(--font-sans)" font-size="16" font-weight="600"
             fill="var(--dg-ink)">Bare-metal prod</text>
       <text x="88" y="120" font-family="var(--font-mono)" font-size="10"
-            fill="var(--dg-muted)" letter-spacing="0.04em">talos-prod · control plane</text>
+            fill="var(--dg-muted)" letter-spacing="0.04em">prod cluster · control plane</text>
 
-      <!-- Host nodes: ed-n1, ed-n2, ed-n3 -->
+      <!-- Host nodes: prod 1-3 -->
       <g>
         <rect x="440" y="60" width="140" height="52" rx="6" ry="6"
               fill="var(--dg-paper)" stroke="var(--dg-accent)" stroke-width="1" />
         <text x="510" y="84" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">ed-n1</text>
+              fill="var(--dg-ink)" text-anchor="middle">prod 1</text>
         <text x="510" y="100" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)" text-anchor="middle">HP EliteDesk</text>
 
         <rect x="600" y="60" width="140" height="52" rx="6" ry="6"
               fill="var(--dg-paper)" stroke="var(--dg-accent)" stroke-width="1" />
         <text x="670" y="84" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">ed-n2</text>
+              fill="var(--dg-ink)" text-anchor="middle">prod 2</text>
         <text x="670" y="100" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)" text-anchor="middle">HP EliteDesk</text>
 
         <rect x="760" y="60" width="140" height="52" rx="6" ry="6"
               fill="var(--dg-paper)" stroke="var(--dg-accent)" stroke-width="1" />
         <text x="830" y="84" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">ed-n3</text>
+              fill="var(--dg-ink)" text-anchor="middle">prod 3</text>
         <text x="830" y="100" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)" text-anchor="middle">HP EliteDesk</text>
       </g>
@@ -88,27 +88,27 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       <text x="88" y="208" font-family="var(--font-sans)" font-size="16" font-weight="600"
             fill="var(--dg-ink)">Hypervisors</text>
       <text x="88" y="228" font-family="var(--font-mono)" font-size="10"
-            fill="var(--dg-soft)" letter-spacing="0.04em">talos-core + talos-dev VMs</text>
+            fill="var(--dg-soft)" letter-spacing="0.04em">core + dev cluster VMs</text>
 
       <g>
         <rect x="440" y="168" width="140" height="52" rx="6" ry="6"
               fill="var(--dg-paper)" stroke="var(--dg-ink)" stroke-width="0.8" opacity="0.85" />
         <text x="510" y="192" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">hx90</text>
+              fill="var(--dg-ink)" text-anchor="middle">hv 1</text>
         <text x="510" y="208" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)" text-anchor="middle">Minisforum HX90</text>
 
         <rect x="600" y="168" width="140" height="52" rx="6" ry="6"
               fill="var(--dg-paper)" stroke="var(--dg-ink)" stroke-width="0.8" opacity="0.85" />
         <text x="670" y="192" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">bd-n1</text>
+              fill="var(--dg-ink)" text-anchor="middle">hv 2</text>
         <text x="670" y="208" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)" text-anchor="middle">Minisforum BD795i</text>
 
         <rect x="760" y="168" width="140" height="52" rx="6" ry="6"
               fill="var(--dg-paper)" stroke="var(--dg-ink)" stroke-width="0.8" opacity="0.85" />
         <text x="830" y="192" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">bd-n2</text>
+              fill="var(--dg-ink)" text-anchor="middle">hv 3</text>
         <text x="830" y="208" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)" text-anchor="middle">Minisforum BD795i</text>
       </g>
@@ -122,34 +122,34 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       <text x="88" y="316" font-family="var(--font-sans)" font-size="16" font-weight="600"
             fill="var(--dg-ink)">Edge + storage</text>
       <text x="88" y="336" font-family="var(--font-mono)" font-size="10"
-            fill="var(--dg-soft)" letter-spacing="0.04em">DNS primary · edge LB · NAS ×2</text>
+            fill="var(--dg-soft)" letter-spacing="0.04em">DNS + proxy · home automation · NAS ×2</text>
 
       <g>
         <rect x="360" y="280" width="124" height="52" rx="6" ry="6"
               fill="var(--dg-paper-2)" stroke="var(--dg-muted)" stroke-width="0.8" />
         <text x="422" y="304" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">rpi-n1</text>
+              fill="var(--dg-ink)" text-anchor="middle">pi 1</text>
         <text x="422" y="320" font-family="var(--font-mono)" font-size="9"
-              fill="var(--dg-soft)" text-anchor="middle">RPi 5 · DNS</text>
+              fill="var(--dg-soft)" text-anchor="middle">Pi 5 · DNS + proxy</text>
 
         <rect x="500" y="280" width="124" height="52" rx="6" ry="6"
               fill="var(--dg-paper-2)" stroke="var(--dg-muted)" stroke-width="0.8" />
         <text x="562" y="304" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">rpi-n2</text>
+              fill="var(--dg-ink)" text-anchor="middle">pi 2</text>
         <text x="562" y="320" font-family="var(--font-mono)" font-size="9"
-              fill="var(--dg-soft)" text-anchor="middle">RPi 5 · edge LB</text>
+              fill="var(--dg-soft)" text-anchor="middle">Pi 5 · Home Assistant</text>
 
         <rect x="660" y="280" width="124" height="52" rx="6" ry="6"
               fill="var(--dg-paper-2)" stroke="var(--dg-muted)" stroke-width="0.8" />
         <text x="722" y="304" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">cm-nas</text>
+              fill="var(--dg-ink)" text-anchor="middle">nas home</text>
         <text x="722" y="320" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)" text-anchor="middle">TrueNAS</text>
 
         <rect x="800" y="280" width="124" height="52" rx="6" ry="6"
               fill="var(--dg-paper-2)" stroke="var(--dg-muted)" stroke-width="0.8" />
         <text x="862" y="304" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)" text-anchor="middle">jb-nas</text>
+              fill="var(--dg-ink)" text-anchor="middle">nas off-site</text>
         <text x="862" y="320" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)" text-anchor="middle">TrueNAS</text>
       </g>

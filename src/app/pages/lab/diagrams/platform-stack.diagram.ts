@@ -112,7 +112,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       </text>
       <text x="916" y="278" font-family="var(--font-mono)" font-size="9"
             fill="var(--dg-soft)" letter-spacing="0.04em" text-anchor="end">
-        external-dns · Dragonfly · LGTM observability
+        external-dns · Dragonfly · Overwatch telemetry
       </text>
 
       <!-- ============ L5 — Workloads ============ -->

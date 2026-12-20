@@ -2,9 +2,9 @@
 // Reads the homelab Ansible inventory and emits a typed lab.generated.ts
 // so the /lab page stays accurate as infra evolves. Runs at build time.
 // SAFETY: reads only hosts.yml — never touches vault files or host_vars/*
-// that may contain tokens. Only public-safe fields (hostname, role) are
-// emitted — IP addresses are deliberately dropped to keep the public lab
-// page free of internal network topology.
+// that may contain tokens. Only role, label and count are emitted: host
+// names, IPs and site codes never reach the bundle (public page = design,
+// not topology).
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -30,32 +30,30 @@ if (!existsSync(inventoryPath)) {
   process.exit(0);
 }
 
+// Groups are merged by role: a per-site group (e.g. `dns_<site>`) folds into
+// `dns`, so the public page shows roles and counts, never site codes.
 const ROLE_LABELS = {
-  proxmox: 'Proxmox host',
+  proxmox: 'Hypervisors',
   raspbian: 'Raspberry Pi',
-  nas: 'NAS',
-  lgtm: 'Observability VM',
-  arr: 'Media VM',
-  wings: 'Game server node',
-  dns: 'DNS node',
+  nas: 'Storage',
+  arr: 'Media server',
+  wings: 'Game server hosts',
+  dns: 'DNS',
+  telemetry: 'Telemetry store',
+  bastion: 'Break-glass jump hosts',
+  cloud_vps: 'Cloud VPS',
 };
 
 const GROUP_DESCRIPTIONS = {
-  proxmox: 'Hypervisor hosts running most VM-backed clusters.',
-  raspbian: 'Low-power utility nodes — rpi-n1 runs the DNS primary; rpi-n2 is the edge load balancer.',
-  nas: 'ZFS storage with Cloud Sync + RSync for 3-2-1 backup.',
-  lgtm: 'Self-hosted Loki + Grafana + Tempo + Mimir stack.',
-  arr: 'Media library automation on a dedicated VM.',
-  wings: 'Pelican game-server control plane on the untrusted VLAN.',
-  dns: 'Technitium DNS — 3 instances behind a keepalived VIP. rpi-n1 is the primary; dns-n2 + dns-n3 are secondaries.',
-};
-
-// Hosts that Ansible groups by physical type but also serve a service role
-// elsewhere. Dual-listing them keeps the public /lab page honest about HA
-// topology without requiring inventory restructuring. Listed hosts appear in
-// both groups, and the dedupe logic in the count keeps LAB_HOST_COUNT accurate.
-const SERVICE_ROLE_MEMBERSHIP = {
-  dns: ['rpi-n1'],
+  proxmox: 'Run the core and dev clusters as VMs, plus the odd service that has no business in Kubernetes.',
+  raspbian: 'Low-power utility box: DNS, the reverse proxy, and the VPN entry point.',
+  nas: 'One NAS per site. The live copy of files and backups at home; the other pulls a nightly copy off-site.',
+  arr: 'Media library automation on its own VM, updated from git like everything else.',
+  wings: 'Game servers on their own network segment, managed from a panel in the cluster.',
+  dns: 'Several DNS servers at each site behind one shared address, with zones replicated between them.',
+  telemetry: 'ClickHouse holding every log, metric and trace that Overwatch reads.',
+  bastion: 'One small host per site I can reach when everything else, VPN included, is down.',
+  cloud_vps: 'A small rented server that takes public traffic if home goes dark.',
 };
 
 function loadInventory() {
@@ -65,66 +63,39 @@ function loadInventory() {
 
 function collectGroups(inventory) {
   const children = inventory.all?.children ?? {};
-  const groups = [];
+  const byRole = new Map();
   for (const [name, body] of Object.entries(children)) {
-    if (!body || typeof body !== 'object') continue;
-    if (!body.hosts) continue;
-    const hosts = Object.entries(body.hosts).map(([hostname]) => ({
-      hostname,
-    }));
-    if (hosts.length === 0) continue;
-    groups.push({
-      id: name,
-      label: ROLE_LABELS[name] ?? name,
-      description: GROUP_DESCRIPTIONS[name] ?? '',
-      hosts,
-    });
+    const count = Object.keys(body?.hosts ?? {}).length;
+    if (count === 0) continue;
+    const id = name.replace(/_\d+$/, '');
+    byRole.set(id, (byRole.get(id) ?? 0) + count);
   }
-  // Dual-list hosts that serve a cross-group service role (e.g. rpi-n1 runs
-  // Technitium DNS primary but lives in the `raspbian` Ansible group).
-  for (const [groupId, extras] of Object.entries(SERVICE_ROLE_MEMBERSHIP)) {
-    const group = groups.find((g) => g.id === groupId);
-    if (!group) continue;
-    for (const hostname of extras) {
-      if (group.hosts.some((h) => h.hostname === hostname)) continue;
-      group.hosts.push({ hostname });
-    }
-  }
-  // Sort hosts within each group, then groups by id for stable output.
-  for (const group of groups) {
-    group.hosts.sort((a, b) => a.hostname.localeCompare(b.hostname));
-  }
-  return groups.sort((a, b) => a.id.localeCompare(b.id));
+  return [...byRole]
+    .map(([id, count]) => ({
+      id,
+      label: ROLE_LABELS[id] ?? id,
+      description: GROUP_DESCRIPTIONS[id] ?? '',
+      count,
+    }))
+    .sort((a, b) => a.id.localeCompare(b.id));
 }
 
-function countUniqueHosts(groups) {
-  const seen = new Set();
-  for (const group of groups) {
-    for (const host of group.hosts) seen.add(host.hostname);
-  }
-  return seen.size;
-}
-
-function render(groups) {
+function render(groups, hostCount) {
   const header = `// AUTO-GENERATED by scripts/build-lab-content.mjs — do not edit by hand.
 // Regenerate: \`npm run build:lab\`
 // Source:     homelab infrastructure inventory (private)
 // Generated:  ${new Date().toISOString()}
 
-export interface LabHost {
-  readonly hostname: string;
-}
-
 export interface LabHostGroup {
   readonly id: string;
   readonly label: string;
   readonly description: string;
-  readonly hosts: readonly LabHost[];
+  readonly count: number;
 }
 
 export const LAB_HOST_GROUPS: readonly LabHostGroup[] = ${JSON.stringify(groups, null, 2)} as const;
 
-export const LAB_HOST_COUNT = ${countUniqueHosts(groups)};
+export const LAB_HOST_COUNT = ${hostCount};
 `;
   return header;
 }
@@ -132,9 +103,12 @@ export const LAB_HOST_COUNT = ${countUniqueHosts(groups)};
 function main() {
   const inventory = loadInventory();
   const groups = collectGroups(inventory);
+  const hostCount = new Set(
+    Object.values(inventory.all?.children ?? {}).flatMap((g) => Object.keys(g?.hosts ?? {}))
+  ).size;
   mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, render(groups), 'utf8');
-  console.log(`lab.generated.ts ← ${groups.length} groups / ${countUniqueHosts(groups)} unique hosts`);
+  writeFileSync(outPath, render(groups, hostCount), 'utf8');
+  console.log(`lab.generated.ts ← ${groups.length} roles / ${hostCount} hosts`);
 }
 
 main();

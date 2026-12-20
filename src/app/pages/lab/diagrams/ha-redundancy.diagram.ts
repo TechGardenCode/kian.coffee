@@ -65,7 +65,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <rect x="60" y="176" width="420" height="36" rx="4" ry="4"
               fill="var(--dg-paper)" stroke="var(--dg-rule-solid)" stroke-width="0.8" />
         <text x="80" y="199" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)">talos-core · etcd quorum</text>
+              fill="var(--dg-ink)">core cluster · etcd quorum</text>
         <text x="300" y="199" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)">control plane</text>
         <rect x="440" y="186" width="28" height="16" rx="3" ry="3" fill="var(--dg-ink)" opacity="0.88" />
@@ -77,7 +77,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <rect x="60" y="220" width="420" height="36" rx="4" ry="4"
               fill="var(--dg-paper)" stroke="var(--dg-rule-solid)" stroke-width="0.8" />
         <text x="80" y="243" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)">talos-dev · etcd quorum</text>
+              fill="var(--dg-ink)">dev cluster · etcd quorum</text>
         <text x="296" y="243" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)">control plane</text>
         <rect x="440" y="230" width="28" height="16" rx="3" ry="3" fill="var(--dg-ink)" opacity="0.88" />
@@ -89,7 +89,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <rect x="60" y="264" width="420" height="36" rx="4" ry="4"
               fill="var(--dg-paper)" stroke="var(--dg-rule-solid)" stroke-width="0.8" />
         <text x="80" y="287" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)">talos-prod · etcd quorum</text>
+              fill="var(--dg-ink)">prod clusters · etcd quorum</text>
         <text x="304" y="287" font-family="var(--font-mono)" font-size="9"
               fill="var(--dg-soft)">bare-metal</text>
         <rect x="440" y="274" width="28" height="16" rx="3" ry="3" fill="var(--dg-ink)" opacity="0.88" />
@@ -138,9 +138,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <rect x="520" y="132" width="420" height="36" rx="4" ry="4"
               fill="var(--dg-paper)" stroke="var(--dg-accent)" stroke-width="0.8" opacity="0.92" />
         <text x="540" y="155" font-family="var(--font-sans)" font-size="12" font-weight="600"
-              fill="var(--dg-ink)">LGTM observability</text>
-        <text x="696" y="155" font-family="var(--font-mono)" font-size="9"
-              fill="var(--dg-accent-strong)">→ migrate to Kubernetes</text>
+              fill="var(--dg-ink)">Telemetry store</text>
+        <text x="676" y="155" font-family="var(--font-mono)" font-size="9"
+              fill="var(--dg-accent-strong)">→ replicated ClickHouse later</text>
         <rect x="900" y="142" width="28" height="16" rx="3" ry="3"
               fill="transparent" stroke="var(--dg-accent)" stroke-width="0.8" />
         <text x="914" y="154" font-family="var(--font-mono)" font-size="9" font-weight="600"
@@ -153,7 +153,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <text x="540" y="199" font-family="var(--font-sans)" font-size="12" font-weight="600"
               fill="var(--dg-ink)">Primary NAS</text>
         <text x="636" y="199" font-family="var(--font-mono)" font-size="9"
-              fill="var(--dg-accent-strong)">→ async replication to second NAS</text>
+              fill="var(--dg-accent-strong)">→ live data moving to local disks</text>
         <rect x="900" y="186" width="28" height="16" rx="3" ry="3"
               fill="transparent" stroke="var(--dg-accent)" stroke-width="0.8" />
         <text x="914" y="198" font-family="var(--font-mono)" font-size="9" font-weight="600"
@@ -193,14 +193,14 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
             fill="var(--dg-soft)" letter-spacing="0.14em">ROADMAP</text>
       <text x="540" y="372" font-family="var(--font-sans)" font-size="12" font-weight="500"
             fill="var(--dg-ink)">
-        No SPoF without a mitigation queued up.
+        Every single point has a next step.
       </text>
       <text x="540" y="392" font-family="var(--font-sans)" font-size="12" font-weight="500"
             fill="var(--dg-ink)">
-        Multi-AZ replication is the long-term backstop.
+        The second site can take over prod today.
       </text>
       <text x="540" y="420" font-family="var(--font-mono)" font-size="9"
-            fill="var(--dg-soft)">secondary AZ · site-to-site VPN · cross-AZ DNS</text>
+            fill="var(--dg-soft)">second site live · VPN between sites · failover tested</text>
 
       <!-- ============ Legend ============ -->
       <line x1="60" y1="456" x2="940" y2="456" stroke="var(--dg-rule)" stroke-width="0.8" />
