@@ -27,12 +27,12 @@ function* files(dir) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) {
       if (name !== 'beans') yield* files(p); // ponytail: /beans is the design-system demo, not site copy
-    } else if (/\.(ts|html)$/.test(name) && !name.endsWith('.spec.ts')) yield p;
+    } else if (/\.(ts|html|txt)$/.test(name) && !name.endsWith('.spec.ts')) yield p;
   }
 }
 
 let hits = 0;
-for (const dir of ['src/app/content', 'src/app/pages']) {
+for (const dir of ['src/app/content', 'src/app/pages', 'public']) {
   for (const file of files(join(root, dir))) {
     readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
       const t = line.trim();

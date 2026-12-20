@@ -38,9 +38,9 @@
         <ul
           class="grid grid-cols-1 gap-x-8 gap-y-2 font-sans text-[15px] text-ink-700 dark:text-taupe md:grid-cols-2"
         >
-          <li>Walls between pods, in audit mode before they block anything</li>
+          <li>Drilling failover between the two sites until it's boring</li>
           <li>Moving databases off shared storage and onto local disks</li>
-          <li>Teaching Overwatch to suggest the fix, not just the alert</li>
+          <li>Teaching Overwatch to suggest a fix with each alert</li>
           <li>Self-updating hosts, with the clusters next</li>
         </ul>
       </div>
@@ -77,7 +77,7 @@
           eyebrow="Design System · Platform"
           number="02"
           title="Breaking silos 20 years in the making."
-          summary="One design system for teams that had each built their own, on a platform older than most of the people working on it. The components were the easy part. The hard part was moving teams on old and new stacks without stopping their roadmaps, so we migrated app by app with a library that works on both."
+          summary="One design system for teams that had each built their own, on a platform older than most of the people working on it. Building the components went quickly. Moving teams on old and new stacks without stopping their roadmaps took far longer, so we migrated app by app with a library that works on both."
           [stack]="['Angular', 'TypeScript', 'Storybook', 'Figma', 'GitOps']"
         />
       </div>
@@ -132,7 +132,7 @@
         <app-case-card
           eyebrow="Automation · Ansible"
           title="Hosts that roll back on their own."
-          summary="DNS, the reverse proxy and the game servers update when a change merges, check they still work, and undo it if not. Nothing waits on me remembering."
+          summary="DNS, the reverse proxy and the game servers update when a change merges, check they still work, and undo it if not. I don't have to remember to update them anymore."
           [stack]="['Ansible', 'GitHub Actions', 'Renovate']"
         />
       </div>
@@ -140,8 +140,8 @@
         <app-case-card
           eyebrow="Security · Networking"
           title="A network that matches its diagram."
-          summary="I audited the firewall against my own docs, found they disagreed, and rebuilt the rules from what each network actually needs. Pod-level walls are next."
-          [stack]="['UniFi', 'WireGuard', 'Cloudflare Tunnel', 'Cilium']"
+          summary="I audited the firewall against my own docs, found they disagreed, and rebuilt the rules from what each network actually needs."
+          [stack]="['UniFi', 'WireGuard', 'Cloudflare Tunnel']"
         />
       </div>
     </div>

@@ -24,10 +24,9 @@ const ALL_FOCUS: readonly (NowFocus & { readonly hidden?: boolean })[] = [
   },
   {
     heading: 'In the lab',
-    body: `Next up: walls between pods. Cilium will take over the cluster
-networking on all four clusters, in audit mode until the flow logs show
-nothing would break. Alongside that, databases are moving off shared
-storage onto local disks, one cluster at a time.`,
+    body: `Moving databases off shared storage and onto local disks, one
+cluster at a time, so a NAS reboot stops being an outage. Dev is done; prod is
+the careful part.`,
   },
   {
     heading: 'Building',

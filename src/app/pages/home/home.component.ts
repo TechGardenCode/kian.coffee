@@ -14,7 +14,6 @@ import {
   KcPageMarketing,
   KcPageHero,
   KcPageSection,
-  KcPageBand,
   KcPageFooterCta,
 } from '@kian.coffee/beans';
 import { RevealDirective } from '../../shared/motion/reveal.directive';

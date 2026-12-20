@@ -7,14 +7,12 @@
 
 ## Professional summary
 
-Full-stack IC architect at a 600+ engineer organization, building
+Full-stack IC architect, building
 end-to-end across frontend, backend, data, and platform at Mastercard.
 Swiss-army-knife generalist who ships real systems: a real-time,
-event-driven data pipeline at millions of transactions per hour on
-Kafka, Spark, and Hadoop ($6M first-year revenue, concept-to-prod in
-3 months); an enterprise design system and UI library adopted across
-7 global programs and 20+ teams (25% engineering velocity,
-50% DX satisfaction); and, most recently, AI-first foundations
+event-driven data pipeline on Kafka, Spark, and Hadoop built for
+burst load; an enterprise design system and UI library adopted across
+teams on legacy and modern stacks; and, most recently, AI-first foundations
 (MCP servers, reusable skills, knowledge-base standardization) as a
 core member of a CTO-led task force transforming SDLC/PDLC.
 A self-hosted cloud across two sites (Talos Kubernetes, Proxmox, ArgoCD)
@@ -36,23 +34,18 @@ networking, storage, IaC, identity, and a monitoring app he built himself.
   AI-native workstreams as they come online.
 - Core member of a CTO-led task force transforming the SDLC and PDLC
   with second-brain capabilities across engineers, product managers,
-  and designers — breaking down silos across 3 service groups and 20+
-  teams.
+  and designers.
 - Led the enterprise AI platform POC that established the scalable
   foundation for compound AI systems across the org.
 - Led planning, design, and rollout of a new design system and UI
-  library adopted across 7 global programs and 20+ engineering teams;
-  improved engineering velocity 25% and developer satisfaction 50%
-  over the previous implementation.
+  library adopted across teams on legacy and modern stacks.
 
 ### Mastercard — Senior Software Engineer, 2020 – 2023
 
-- Designed and delivered a highly available data pipeline processing
-  millions of transactions per hour on Kafka, Spark, and Hadoop; took
-  it from concept to production in 3 months and generated $6M in
-  first-year revenue with continued YoY growth.
+- Designed and delivered a highly available data pipeline on Kafka,
+  Spark, and Hadoop, built for burst load against a hard deadline.
 - Designed and implemented role-based access control (RBAC) for an
-  internal portal, unifying access to 15 microservices across 6+ user
+  internal portal, unifying access across its services and user
   roles.
 - Led the modernization to a micro-frontend architecture, reducing
   load times, dependency collision, and upgrade complexity across the
@@ -62,7 +55,7 @@ networking, storage, IaC, identity, and a monitoring app he built himself.
 
 ### Conseqta Technology — Software Engineer, 2019 – 2020
 
-- Led modernization efforts at an 8-person startup: migrated AngularJS
+- Led modernization efforts at a small startup: migrated AngularJS
   to Angular and monolithic REST services to Spring Boot microservices.
 - Owned feature delivery across the full stack — infrastructure,
   backend, and UI.
@@ -91,7 +84,7 @@ networking, storage, IaC, identity, and a monitoring app he built himself.
   config kept in git and reconciled on every sync.
 - **Segmented network** — Audited the firewall against its docs,
   rebuilt the rules from what each network needs; the lab cannot reach
-  personal devices. Pod-level isolation (Cilium) is next.
+  personal devices.
 - **Off-site backups** — Hourly database dumps; the second site's NAS
   pulls a nightly copy, so a compromised host at home can't delete it.
 

@@ -91,7 +91,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <text x="80" y="287" font-family="var(--font-sans)" font-size="12" font-weight="600"
               fill="var(--dg-ink)">prod clusters · etcd quorum</text>
         <text x="304" y="287" font-family="var(--font-mono)" font-size="9"
-              fill="var(--dg-soft)">bare-metal</text>
+              fill="var(--dg-soft)">one per site</text>
         <rect x="440" y="274" width="28" height="16" rx="3" ry="3" fill="var(--dg-ink)" opacity="0.88" />
         <text x="454" y="286" font-family="var(--font-mono)" font-size="9" font-weight="600"
               fill="var(--dg-paper)" text-anchor="middle">×3</text>
@@ -200,7 +200,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         The second site can take over prod today.
       </text>
       <text x="540" y="420" font-family="var(--font-mono)" font-size="9"
-            fill="var(--dg-soft)">second site live · VPN between sites · failover tested</text>
+            fill="var(--dg-soft)">second site live · VPN between sites · failover drills</text>
 
       <!-- ============ Legend ============ -->
       <line x1="60" y1="456" x2="940" y2="456" stroke="var(--dg-rule)" stroke-width="0.8" />

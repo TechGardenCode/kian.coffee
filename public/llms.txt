@@ -30,10 +30,10 @@ here is invented.
 
 ## Notable Work (from the CV)
 
-- Real-time, event-driven data pipeline on Kafka + Spark + Hadoop processing millions of transactions per hour; concept to production in three months.
-- Enterprise design system + UI library adopted across seven global programs and twenty-plus engineering teams.
+- Real-time, event-driven data pipeline on Kafka + Spark + Hadoop built for burst load against a hard deadline.
+- Enterprise design system + UI library adopted across teams on both legacy and modern stacks.
 - AI-first SDLC/PDLC foundations — MCP servers, reusable skills, knowledge-base standardization — as core member of a CTO-led task force.
-- RBAC unification across fifteen microservices.
+- Role-based access unified across an internal portal's services.
 - Modernization to micro-frontend architecture.
 - Retry + circuit-breaker patterns for burst-traffic resilience.
 

@@ -45,7 +45,7 @@ const ROLE_LABELS = {
 
 const GROUP_DESCRIPTIONS = {
   proxmox: 'Run the core and dev clusters as VMs, plus the odd service that has no business in Kubernetes.',
-  raspbian: 'Low-power utility box: DNS, the reverse proxy, and the VPN entry point.',
+  raspbian: 'Low-power utility box for DNS and the reverse proxy.',
   nas: 'One NAS per site. The live copy of files and backups at home; the other pulls a nightly copy off-site.',
   arr: 'Media library automation on its own VM, updated from git like everything else.',
   wings: 'Game servers on their own network segment, managed from a panel in the cluster.',
@@ -106,7 +106,9 @@ function main() {
   const inventory = loadInventory();
   const groups = collectGroups(inventory);
   const hostCount = new Set(
-    Object.values(inventory.all?.children ?? {}).flatMap((g) => Object.keys(g?.hosts ?? {}))
+    Object.entries(inventory.all?.children ?? {})
+      .filter(([name]) => !PRIVATE_ROLES.has(name.replace(/_\d+$/, '')))
+      .flatMap(([, g]) => Object.keys(g?.hosts ?? {}))
   ).size;
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, render(groups, hostCount), 'utf8');

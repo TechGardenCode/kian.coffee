@@ -82,8 +82,8 @@ import { LAB_HOST_GROUPS, LAB_HOST_COUNT } from '../../content/lab.generated';
       >
         <app-eyebrow slot="eyebrow" label="How it's designed" index="01" />
         <p appReveal class="mb-10 max-w-3xl font-sans text-body-md leading-relaxed text-ink-700 dark:text-taupe">
-          Most of the lab follows from four decisions. None of them were
-          free.
+          Most of the lab follows from four decisions, and each one cost
+          something.
         </p>
         <div appReveal class="grid gap-6 md:grid-cols-2">
           @for (principle of principles; track principle.title) {
@@ -143,9 +143,9 @@ import { LAB_HOST_GROUPS, LAB_HOST_COUNT } from '../../content/lab.generated';
           Production at home runs straight on bare-metal EliteDesks, so
           there's no hypervisor in the critical path. Proxmox hosts carry
           the core and dev clusters as VMs. DNS, the reverse proxy and
-          storage sit on a Raspberry Pi and a NAS. The second site is a
-          single rack server running its prod cluster as VMs, plus the
-          NAS that holds the off-site backups.
+          storage sit on a Raspberry Pi and a NAS. At the second site, a
+          rack server runs its prod cluster as VMs, a smaller one handles
+          support jobs, and a NAS holds the off-site backups.
         </p>
         <div appReveal class="diagram-frame">
           <app-hardware-topology-diagram />
@@ -164,8 +164,7 @@ import { LAB_HOST_GROUPS, LAB_HOST_COUNT } from '../../content/lab.generated';
           dials out, so no web service has an inbound port. Networks are
           split by how much I trust what's on them. The lab can't start a
           connection to my personal devices at all, and the game servers
-          can only reach the handful of things they need. Pod-level walls
-          inside the clusters are next.
+          can only reach the handful of things they need.
         </p>
         <div appReveal class="diagram-frame">
           <app-network-topology-diagram />

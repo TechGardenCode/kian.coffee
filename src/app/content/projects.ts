@@ -47,9 +47,8 @@ across both sites, because a stretched cluster turns a slow VPN into an outage.`
         summary: `I audited the firewall against my own docs and found the rules on
 paper weren't the rules in place. So I rebuilt them from what each network
 actually needs, tested each block, and wrote down how to undo it. Now the lab
-can't reach my personal devices at all. Pod-level isolation inside the clusters
-is next, in audit mode first so it can't break anything on day one.`,
-        stack: ['UniFi', 'VLANs', 'WireGuard', 'Cloudflare Tunnel', 'Cilium (next)'],
+can't reach my personal devices at all.`,
+        stack: ['UniFi', 'VLANs', 'WireGuard', 'Cloudflare Tunnel'],
       },
       {
         title: 'Backups that leave the building',
@@ -71,8 +70,8 @@ home has no way to delete the off-site copy. It can be up to a day behind, which
         summary: `I ran the usual Grafana stack and never opened it. So I replaced
 all of it with one app: OpenTelemetry collectors everywhere,
 ClickHouse to store it, and a Spring Boot + Angular UI built around what I
-actually do when something breaks. Alerts land in Discord. Now every bug
-is mine, which still beats dashboards I ignored.`,
+actually do when something breaks. Alerts land in Discord. Every bug is mine
+now. I'll take that over dashboards I never opened.`,
         stack: ['Spring Boot', 'Angular', 'ClickHouse', 'OpenTelemetry', 'PostgreSQL'],
       },
       {
@@ -85,10 +84,10 @@ Failures tag me in Discord; successes stay quiet.`,
         stack: ['Ansible', 'GitHub Actions', 'Renovate', 'Discord'],
       },
       {
-        title: 'One sign-in across every app',
+        title: 'One sign-in for the apps I build',
         eyebrow: 'Identity · Keycloak',
-        summary: `Every app that needs a login goes through one Keycloak, run by
-the official operator, with each realm's settings kept in git
+        summary: `The apps I write all log in through one Keycloak, run by the
+official operator, with each realm's settings kept in git
 and reconciled on every sync, so the live config can't drift from the repo.
 Adding auth to a new app is now a single PR.`,
         stack: ['Keycloak', 'OIDC', 'Envoy Gateway', 'keycloak-config-cli'],

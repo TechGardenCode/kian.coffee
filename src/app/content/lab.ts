@@ -26,11 +26,11 @@ export const LAB_STATS: readonly LabStat[] = [
 export const LAB_PRINCIPLES: readonly LabPrinciple[] = [
   {
     title: 'Git is the only way in',
-    body: 'Every change to a cluster is a commit, and ArgoCD applies it. Image tags are moved by one bot that reconciles every app from its repo, so two deploys can never race each other. Dev updates on its own; prod moves only when I merge a promotion PR. Yes, a one-line fix still needs a PR. That’s the point.',
+    body: 'Every change to a cluster is a commit, and ArgoCD applies it. Image tags are moved by one bot that reconciles every app from its repo, so two deploys can never race each other. Dev updates on its own; prod moves only when I merge a promotion PR. Yes, a one-line fix still needs a PR. I’m fine with that.',
   },
   {
     title: 'A second site that can take over',
-    body: 'The second site runs its own prod cluster, and this site is served from both. A small cloud server takes public traffic when home goes dark, and I have tested that failover rather than assumed it. I picked a standby over one cluster stretched across two sites: a stretched cluster turns a slow VPN link into an outage.',
+    body: 'The second site runs its own prod cluster, and this site is served from both. A small cloud server takes public traffic when home goes dark, and I drill that failover instead of assuming it works. The drills keep finding things to fix. I picked a standby over one cluster stretched across two sites: a stretched cluster turns a slow VPN link into an outage.',
   },
   {
     title: 'Data lives in apps that copy themselves',
