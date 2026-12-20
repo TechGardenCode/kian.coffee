@@ -21,7 +21,6 @@ import { RevealDirective } from '../../shared/motion/reveal.directive';
 import { MotionService } from '../../shared/motion/motion.service';
 import { SeoService } from '../../shared/seo/seo.service';
 import { personJsonLd } from '../../shared/seo/json-ld';
-import { MetricComponent } from '../../shared/ui/metric.component';
 import { CaseCardComponent } from '../../shared/ui/case-card.component';
 import { ChipComponent } from '../../shared/ui/chip.component';
 import { LinkArrowComponent } from '../../shared/ui/link-arrow.component';
@@ -33,7 +32,6 @@ import { EyebrowComponent } from '../../shared/ui/eyebrow.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RevealDirective,
-    MetricComponent,
     CaseCardComponent,
     ChipComponent,
     LinkArrowComponent,
@@ -41,7 +39,6 @@ import { EyebrowComponent } from '../../shared/ui/eyebrow.component';
     KcPageMarketing,
     KcPageHero,
     KcPageSection,
-    KcPageBand,
     KcPageFooterCta,
   ],
   templateUrl: './home.component.html',
@@ -61,7 +58,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.seo.apply({
       title: 'Home',
       description:
-        'Kian Alikhani. Full-stack architect at Mastercard. Homelab, side projects, and what I’m working on now.',
+        'Kian Alikhani. I build systems end to end. Work, a homelab across two sites, and side projects.',
       path: '/',
       ogType: 'profile',
       jsonLd: personJsonLd(),

@@ -11,15 +11,16 @@
         class="font-display text-5xl leading-[1.05] tracking-tight text-ink-900 md:text-7xl dark:text-foam"
       >
         Hi, I'm Kian.<br />
-        <span class="text-ink-700 dark:text-taupe">A systems architect, building the cloud at home.</span><br />
+        <span class="text-ink-700 dark:text-taupe">I build systems end to end.</span><br />
         <span class="text-accent">Slightly caffeinated.</span>
       </h1>
 
       <p appReveal class="max-w-2xl font-sans text-lg leading-relaxed text-ink-700 dark:text-taupe">
-        When I'm not pushing buttons, I'm trying to not set off my smoke alarm,
-        burying my nose in a fantasy novel, and performing my duties as a cat dad.
-        What's left of my time goes toward endlessly tinkering with my homelab
-        when I get that "is Plex down?" text message.
+        Frontend, backend, data, and the platform they run on. At Mastercard
+        that has meant data pipelines, a design system and an auth rewrite.
+        At home it means running a small cloud across two sites, mostly to
+        find out what breaks. Off the keyboard: coffee, a cat, and whatever
+        fantasy series is next.
       </p>
 
       <div appReveal class="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -37,24 +38,15 @@
         <ul
           class="grid grid-cols-1 gap-x-8 gap-y-2 font-sans text-[15px] text-ink-700 dark:text-taupe md:grid-cols-2"
         >
-          <li>Running a multi-AZ homelab on bare-metal Talos</li>
-          <li>Scaling a design system across 50+ apps on legacy and modern stacks</li>
-          <li>AI tooling foundations for a 900-engineer org</li>
-          <li>Wiring local LLMs into the homelab's monitoring</li>
+          <li>Walls between pods, in audit mode before they block anything</li>
+          <li>Moving databases off shared storage and onto local disks</li>
+          <li>Teaching Overwatch to suggest the fix, not just the alert</li>
+          <li>Self-updating hosts, with the clusters next</li>
         </ul>
       </div>
     </kc-page-hero>
   </section>
 
-  <!-- METRIC / FACTS BAND -->
-  <kc-page-band variant="metric" class="text-center">
-    <app-metric value="8+" label="years shipping production-grade software" />
-    <app-metric value="7" label="years in fintech" />
-    <app-metric value="$12M" label="revenue running through systems I've shipped" />
-    <app-metric value="16" label="books read in 2025" />
-    <app-metric value="1" label="cat" />
-    <app-metric value="0" label="days since the last 'is Plex down?' text" />
-  </kc-page-band>
 
   <!-- FEATURED WORK / CASE STUDIES -->
   <kc-page-section anchor="featured" headRule>
@@ -67,7 +59,7 @@
       Three systems that had to hold.
     </h2>
     <span slot="kicker" class="label text-ink-700 dark:text-taupe md:max-w-[18rem] md:shrink-0 md:text-right">
-      Seven years at Mastercard
+      At Mastercard
     </span>
 
     <div class="grid gap-6 md:grid-cols-3">
@@ -76,8 +68,7 @@
           eyebrow="Data · Streaming"
           number="01"
           title="A pipeline that doesn't flinch under burst load."
-          summary="An event-driven pipeline that handles 20M+ transactions an hour on finite hardware. Autoscaling kicks in before the bursts land. Pre-warmed caches keep aggregations inside the 1-hour SLA."
-          [metrics]="[{value: '20M+', label: 'transactions per hour'}, {value: '1 hr', label: 'hard SLA under burst load'}]"
+          summary="Transactions arrive in bursts, and the aggregations behind them have a hard deadline. I scaled ahead of the bursts instead of reacting to them, pre-warmed the caches, and put retries and circuit breakers between stages, so a slow dependency queues work instead of losing it. The trade: paying for capacity that sometimes sits idle."
           [stack]="['Kafka', 'Spark', 'Hadoop', 'Spring Boot', 'PostgreSQL']"
         />
       </div>
@@ -86,8 +77,7 @@
           eyebrow="Design System · Platform"
           number="02"
           title="Breaking silos 20 years in the making."
-          summary="Rolled out a shared design system to 50+ apps across 30+ teams, on a legacy financial platform that's been around longer than most of us. 7 apps migrated in 6 months, 28 more in flight. Developer velocity up 25%, DX satisfaction up 50%."
-          [metrics]="[{value: '900+', label: 'engineers on one system'}, {value: '+50%', label: 'DX satisfaction lift'}]"
+          summary="One design system for teams that had each built their own, on a platform older than most of the people working on it. The components were the easy part. The hard part was moving teams on old and new stacks without stopping their roadmaps, so we migrated app by app with a library that works on both."
           [stack]="['Angular', 'TypeScript', 'Storybook', 'Figma', 'GitOps']"
         />
       </div>
@@ -96,8 +86,7 @@
           eyebrow="Architecture · Rewrite"
           number="03"
           title="Rewrote the auth nobody understood."
-          summary="A SAML-heavy auth backbone no one on the team fully understood. We rebuilt it piece by piece, without downtime. RAG surfaced what the old code actually did, and agent skills wrote the docs as we went. Context coverage went from under 20% to 85%. Onboarding dropped from 4 weeks to 1."
-          [metrics]="[{value: '85%', label: 'context coverage'}, {value: '1 week', label: 'new-hire onboarding'}]"
+          summary="A SAML-heavy auth backbone that no one on the team fully understood. We replaced it piece by piece with no downtime, instead of one big cutover. Search over the old code showed us what it actually did, and the docs got written as we went, so the next person doesn't start from zero."
           [stack]="['RAG', 'Agent skills', 'Java 17', 'Spring Boot 6', 'GitHub wiki']"
         />
       </div>
@@ -116,7 +105,7 @@
       appReveal
       class="font-display text-3xl md:text-5xl leading-tight tracking-tight text-ink-900 dark:text-foam max-w-3xl"
     >
-      What enterprise instincts look like after hours.
+      What I build when nobody's asking.
     </h2>
     <span slot="kicker" class="label text-ink-700 dark:text-taupe md:max-w-[18rem] md:shrink-0 md:text-right">
       Self-hosted, self-financed
@@ -125,34 +114,34 @@
     <div class="grid gap-6 md:grid-cols-2">
       <div appReveal>
         <app-case-card
-          eyebrow="Infrastructure · Kubernetes"
-          title="Running a production-grade cloud in the basement."
-          summary="Multi-AZ Talos Kubernetes on Proxmox, declaratively managed with Ansible + ArgoCD. Same GitOps I use at work. The difference: when the power goes out, I'm the one with the flashlight."
-          [stack]="['Talos', 'Kubernetes', 'Proxmox', 'ArgoCD', 'Ansible']"
+          eyebrow="Platform · Kubernetes"
+          title="A cloud across two sites."
+          summary="Four Talos clusters run from one git repo. The second site runs its own prod and takes over when home goes dark. I chose a standby over one stretched cluster, because a slow VPN shouldn't become an outage."
+          [stack]="['Talos', 'Kubernetes', 'ArgoCD', 'Proxmox']"
+        />
+      </div>
+      <div appReveal>
+        <app-case-card
+          eyebrow="Observability · Full stack"
+          title="I built my own monitoring."
+          summary="I never opened Grafana, so I replaced the whole stack with one app built around what I do when something breaks: OpenTelemetry in, ClickHouse underneath, alerts in Discord."
+          [stack]="['Spring Boot', 'Angular', 'ClickHouse', 'OpenTelemetry']"
+        />
+      </div>
+      <div appReveal>
+        <app-case-card
+          eyebrow="Automation · Ansible"
+          title="Hosts that roll back on their own."
+          summary="DNS, the reverse proxy and the game servers update when a change merges, check they still work, and undo it if not. Nothing waits on me remembering."
+          [stack]="['Ansible', 'GitHub Actions', 'Renovate']"
         />
       </div>
       <div appReveal>
         <app-case-card
           eyebrow="Security · Networking"
-          title="A home network that trusts nothing by default."
-          summary="Deny-by-default, allowlist-first. Six VLANs, VPN-only remote access, DMZ for anything that touches the public internet."
-          [stack]="['VLANs', 'VPN', 'DMZ']"
-        />
-      </div>
-      <div appReveal>
-        <app-case-card
-          eyebrow="Storage · Durability"
-          title="Multi-AZ NAS that follows the 3-2-1 rule."
-          summary="Two TrueNAS nodes running ZFS, with Cloud Sync + RSync replicating across availability zones. The cat videos are not allowed to disappear."
-          [stack]="['TrueNAS', 'ZFS', 'Cloud Sync', 'RSync']"
-        />
-      </div>
-      <div appReveal>
-        <app-case-card
-          eyebrow="Agentic Ops"
-          title="Teaching a local LLM to run the ops rotation."
-          summary="A local LLM watches my monitoring stack. It triages new alerts and tunes thresholds when the signal drifts. Ansible still runs Prometheus and Grafana. The LLM gets the 3 AM pages now."
-          [stack]="['Local LLM', 'Ansible', 'Prometheus', 'Grafana']"
+          title="A network that matches its diagram."
+          summary="I audited the firewall against my own docs, found they disagreed, and rebuilt the rules from what each network actually needs. Pod-level walls are next."
+          [stack]="['UniFi', 'WireGuard', 'Cloudflare Tunnel', 'Cilium']"
         />
       </div>
     </div>
@@ -178,8 +167,9 @@
 
     <div class="grid gap-10 md:grid-cols-[1.2fr_1fr] items-start">
       <p appReveal class="font-sans text-base leading-relaxed text-ink-700 dark:text-taupe max-w-prose">
-        Three Talos clusters, all managed from Git. ArgoCD does the syncing, LGTM
-        does the watching. This site runs on it, so if the page loaded, the lab's alive.
+        Four Kubernetes clusters across two sites, all managed from git. ArgoCD
+        does the syncing, Overwatch does the watching. This site runs on it,
+        so if the page loaded, the lab's alive.
       </p>
       <div appReveal class="flex flex-wrap gap-2">
         <app-chip>Talos</app-chip>
@@ -190,7 +180,8 @@
         <app-chip>Envoy Gateway</app-chip>
         <app-chip>CloudNativePG</app-chip>
         <app-chip>MetalLB</app-chip>
-        <app-chip>Grafana</app-chip>
+        <app-chip>Keycloak</app-chip>
+        <app-chip>OpenTelemetry</app-chip>
         <app-chip>GitHub Actions</app-chip>
       </div>
     </div>
