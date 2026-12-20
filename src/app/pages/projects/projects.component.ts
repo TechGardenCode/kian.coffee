@@ -45,10 +45,9 @@ import { PROJECT_GROUPS } from '../../content/projects';
           <span class="text-accent">the résumé.</span>
         </h1>
         <p appReveal class="max-w-2xl font-sans text-lg leading-relaxed text-ink-700 dark:text-taupe">
-          Side projects in three groups. The platform under everything.
-          The spots where AI is doing real work, not driving the brand.
-          The apps I ship through the same pipeline that serves this
-          page.
+          What I build when nobody's asking. The platform under it all,
+          the tools I made for it, and the apps that ship through it.
+          Each one says what I decided and what it cost.
         </p>
       </kc-page-hero>
 
@@ -134,7 +133,7 @@ export class ProjectsComponent implements OnInit {
     this.seo.apply({
       title: 'Projects',
       description:
-        'Side projects: self-hosted hybrid cloud, zero-trust home network, local-LLM ops, and apps shipped through the same lab.',
+        'Side projects: a cloud across two sites, my own monitoring app, self-updating hosts, single sign-on, and the apps that ship through them.',
       path: '/projects',
     });
   }
