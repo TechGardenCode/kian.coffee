@@ -40,7 +40,6 @@ const ROLE_LABELS = {
   wings: 'Game server hosts',
   dns: 'DNS',
   telemetry: 'Telemetry store',
-  bastion: 'Break-glass jump hosts',
   cloud_vps: 'Cloud VPS',
 };
 
@@ -52,7 +51,6 @@ const GROUP_DESCRIPTIONS = {
   wings: 'Game servers on their own network segment, managed from a panel in the cluster.',
   dns: 'Several DNS servers at each site behind one shared address, with zones replicated between them.',
   telemetry: 'ClickHouse holding every log, metric and trace that Overwatch reads.',
-  bastion: 'One small host per site I can reach when everything else, VPN included, is down.',
   cloud_vps: 'A small rented server that takes public traffic if home goes dark.',
 };
 
@@ -61,6 +59,9 @@ function loadInventory() {
   return yaml.load(raw);
 }
 
+// Roles left off the public page: they describe ways in, not design.
+const PRIVATE_ROLES = new Set(['bastion']);
+
 function collectGroups(inventory) {
   const children = inventory.all?.children ?? {};
   const byRole = new Map();
@@ -68,6 +69,7 @@ function collectGroups(inventory) {
     const count = Object.keys(body?.hosts ?? {}).length;
     if (count === 0) continue;
     const id = name.replace(/_\d+$/, '');
+    if (PRIVATE_ROLES.has(id)) continue;
     byRole.set(id, (byRole.get(id) ?? 0) + count);
   }
   return [...byRole]

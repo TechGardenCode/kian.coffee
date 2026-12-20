@@ -1,6 +1,6 @@
 # kian.coffee
 
-> Personal site for Kian Alikhani — full-stack IC architect at Mastercard.
+> Personal site for Kian Alikhani — builds systems end to end, at Mastercard and at home.
 > Career arc, side projects, homelab, and current focus, structured so an
 > LLM or a recruiter can understand the shape of the work in one pass.
 
@@ -13,9 +13,9 @@ here is invented.
 
 - [Home](https://kian.coffee/): Entry point. Hero, currently-at strip, featured work, selected projects, lab teaser.
 - [Work](https://kian.coffee/work): Career timeline across Mastercard (Lead + Senior), Conseqta Technology, and IBM Watson.
-- [Projects](https://kian.coffee/projects): Side projects grouped by theme — bare-metal infrastructure, AI as a tool, apps shipped from the homelab.
-- [Lab](https://kian.coffee/lab): The homelab — three Talos Kubernetes clusters on Proxmox, GitOps via ArgoCD, self-hosted observability, live node inventory. Includes two inline-SVG architecture diagrams.
-- [Uses](https://kian.coffee/uses): Editor, daily-driver hardware, homelab hardware, infra toolbelt, coffee setup.
+- [Projects](https://kian.coffee/projects): Side projects as decisions and trade-offs — the platform, tools built for it (Overwatch, self-updating hosts, single sign-on), and apps shipped through it.
+- [Lab](https://kian.coffee/lab): The homelab — four Talos Kubernetes clusters across two sites, GitOps via ArgoCD, Overwatch for observability, hosts by role. Five inline-SVG architecture diagrams.
+- [Uses](https://kian.coffee/uses): Editor, homelab hardware, infra toolbelt.
 - [Now](https://kian.coffee/now): Date-stamped snapshot of current focus.
 - [Beans](https://kian.coffee/beans): The kian.coffee design system — tokens, components, behaviors, and page templates rendered live. Every other page on this site is built from these primitives.
 - [Contact](https://kian.coffee/contact): Email, LinkedIn, GitHub.
@@ -39,14 +39,15 @@ here is invented.
 
 ## Homelab
 
-- Three Talos Kubernetes clusters: core, dev, prod. Nine cluster nodes total.
-- Three bare-metal HP EliteDesks running prod; Proxmox hypervisors hosting core and dev VMs.
-- GitOps via ArgoCD + GitHub Actions; image tags are auto-promoted through a dispatch-driven flow.
-- Self-hosted LGTM observability stack (Grafana, Loki, Tempo, Mimir) with Grafana Alloy on every host.
-- CNPG for Postgres, Dragonfly for KV, Envoy Gateway + cert-manager + external-dns at the edge.
-- Source: [github.com/TechGardenCode/kian.sh](https://github.com/TechGardenCode/kian.sh).
+- Four Talos Kubernetes clusters across two sites: core, dev, and a prod at each site. The second site can take over prod; a cloud VPS fronts public traffic in an outage.
+- Prod at home runs on bare-metal HP EliteDesks; Proxmox hosts carry core and dev as VMs.
+- GitOps via ArgoCD + GitHub Actions; one reconciler bot moves image tags, prod moves only through human-merged promotion PRs.
+- Observability is Overwatch, Kian's own app: OpenTelemetry collectors → ClickHouse → Spring Boot + Angular UI, alerts to Discord.
+- Keycloak (official operator, realms reconciled from git) for single sign-on; CNPG for Postgres; Dragonfly for KV; Envoy Gateway + cert-manager + external-dns at the edge.
+- Hosts outside Kubernetes update on merge and roll back on failure (Ansible). Nightly backups are pulled off-site by the second site.
+- Source: [github.com/TechGardenCode/homelab](https://github.com/TechGardenCode/homelab).
 
 ## Optional
 
-- [Source for this site](https://github.com/TechGardenCode/kian-coffee): Angular 21 prerendered to static HTML, served by nginx behind Envoy Gateway + Cloudflare. Tailwind v4, self-hosted fonts, inline-SVG diagrams.
+- [Source for this site](https://github.com/TechGardenCode/kian.coffee): Angular 21 with SSR, served from both sites behind Envoy Gateway + Cloudflare. Tailwind v4, self-hosted fonts, inline-SVG diagrams.
 - [llms-full.txt](https://kian.coffee/llms-full.txt): Longer-form version with more context.

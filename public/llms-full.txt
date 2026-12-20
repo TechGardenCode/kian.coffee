@@ -17,9 +17,9 @@ Kafka, Spark, and Hadoop ($6M first-year revenue, concept-to-prod in
 50% DX satisfaction); and, most recently, AI-first foundations
 (MCP servers, reusable skills, knowledge-base standardization) as a
 core member of a CTO-led task force transforming SDLC/PDLC.
-Self-hosted hybrid-cloud home lab on K3s / Talos and Proxmox exercises
-the same generalist instincts on private infrastructure — networking,
-storage, IaC, and a local LLM stack as one layer among many.
+A self-hosted cloud across two sites (Talos Kubernetes, Proxmox, ArgoCD)
+exercises the same generalist instincts on private infrastructure:
+networking, storage, IaC, identity, and a monitoring app he built himself.
 
 ## Work experience
 
@@ -74,23 +74,26 @@ storage, IaC, and a local LLM stack as one layer among many.
 
 (Per CV: role only. Details pending.)
 
-## Self-hosted projects (from the CV)
+## Self-hosted projects
 
-- **AI-first monitoring + IaC** — Local LLM drives Ansible-based setup
-  of Prometheus + Grafana stacks, evaluates and reinforces monitoring
-  coverage, triages incoming alerts, and auto-tunes thresholds and
-  alert/scrape parameters based on observed signal. Agentic ops on a
-  self-hosted stack.
-- **Self-hosted hybrid cloud** — Highly available multi-AZ Kubernetes
-  cluster on K3s + Proxmox (currently migrating to Talos), declarative
-  rollouts via Ansible, ArgoCD, and GitHub Actions.
-- **AI-enabled home automation** — Home Assistant + N8N + local LLM
-  orchestration for private, low-latency automation; keeps inference
-  and data on-prem.
-- **Zero-trust home network** — Deny-by-default, allowlist-based access
-  model with VPN, VLAN segmentation, and DMZ firewalls.
-- **Multi-AZ NAS with 3-2-1 backups** — TrueNAS + ZFS with Cloud Sync
-  and RSync for data durability and archival across availability zones.
+- **A cloud across two sites** — Four Talos Kubernetes clusters run
+  from one git repo by ArgoCD. The second site runs its own prod and
+  takes over in an outage, with a cloud VPS fronting public traffic.
+  Chose a standby over a stretched cluster so a slow VPN can't cause
+  an outage.
+- **Overwatch** — His own observability app, replacing the Grafana
+  stack: OpenTelemetry collectors everywhere, ClickHouse for storage, a
+  Spring Boot + Angular UI built around incident work, alerts to Discord.
+- **Self-updating hosts** — Hosts outside Kubernetes (DNS, reverse
+  proxy, game servers) update when a change merges, verify themselves,
+  and roll back on failure. Ansible + GitHub Actions + Renovate.
+- **Single sign-on** — One Keycloak on the official operator, realm
+  config kept in git and reconciled on every sync.
+- **Segmented network** — Audited the firewall against its docs,
+  rebuilt the rules from what each network needs; the lab cannot reach
+  personal devices. Pod-level isolation (Cilium) is next.
+- **Off-site backups** — Hourly database dumps; the second site's NAS
+  pulls a nightly copy, so a compromised host at home can't delete it.
 
 ## Education
 
@@ -104,14 +107,14 @@ storage, IaC, and a local LLM stack as one layer among many.
 - **Backend / Data:** Spring Boot, Kafka, Spark, Hadoop, RabbitMQ,
   event-driven architecture, circuit breakers, retry/backoff,
   autoscaling, PostgreSQL, OracleSQL, MongoDB
-- **Infra / DevOps:** Kubernetes (K3s / Talos), Docker, Proxmox,
+- **Observability / Identity:** OpenTelemetry, ClickHouse, Keycloak / OIDC
+- **Infra / DevOps:** Kubernetes (Talos), Docker, Proxmox,
   Ansible, ArgoCD, Jenkins, GitHub Actions, GitOps, CI/CD, IaC,
   multi-AZ HA, PCF, networking (VLANs, VPN, firewalls)
 - **AI / Platform:** MCP servers, agent patterns / orchestration,
   reusable skills, RAG (Chroma DB), vector search, self-hosted /
   local LLMs, knowledge-base standardization, org-scale AI foundations
-  (skills repository with deduplication + auto-update), LLM-driven
-  automation (Ansible, monitoring, alerting)
+  (skills repository with deduplication + auto-update)
 - **Architecture:** distributed systems, high-throughput data
   platforms, resilience patterns, design-system rollouts, enterprise
   SDLC/PDLC transformation

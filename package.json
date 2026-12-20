@@ -6,7 +6,7 @@
     "prestart": "npm run build:content",
     "start": "ng serve",
     "prebuild": "npm run build:content",
-    "build": "ng build",
+    "build": "npm run check:content && ng build",
     "build:lib": "ng build coffee-beans",
     "watch:lib": "ng build coffee-beans --watch --configuration development",
     "build:content": "node scripts/build-lab-content.mjs && node scripts/build-sitemap.mjs",
@@ -17,7 +17,8 @@
     "test": "ng test",
     "test:ci": "ng test --watch=false --browsers=ChromeHeadlessCustom",
     "build:ci": "ng build -c production --output-hashing=all",
-    "prebuild:ci": "npm run build:content"
+    "prebuild:ci": "npm run build:content",
+    "check:content": "node scripts/check-content.mjs"
   },
   "private": true,
   "dependencies": {

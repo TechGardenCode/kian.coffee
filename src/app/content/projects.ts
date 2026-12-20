@@ -56,8 +56,7 @@ is next, in audit mode first so it can't break anything on day one.`,
         eyebrow: 'Storage · Durability',
         summary: `Databases dump every hour and the NAS at the second site pulls a
 copy every night. It pulls instead of being pushed to, so a compromised host at
-home has no way to delete the off-site copy. The price is a day of lag on the
-off-site copy, which is fine for a homelab.`,
+home has no way to delete the off-site copy. It can be up to a day behind, which I can live with.`,
         stack: ['TrueNAS', 'ZFS replication', 'CloudNativePG', 'pg_dump'],
       },
     ],
@@ -72,8 +71,8 @@ off-site copy, which is fine for a homelab.`,
         summary: `I ran the usual Grafana stack and never opened it. So I replaced
 all of it with one app: OpenTelemetry collectors everywhere,
 ClickHouse to store it, and a Spring Boot + Angular UI built around what I
-actually do when something breaks. Alerts land in Discord. Building my own
-meant owning every bug, and I decided that beat owning dashboards I ignored.`,
+actually do when something breaks. Alerts land in Discord. Now every bug
+is mine, which still beats dashboards I ignored.`,
         stack: ['Spring Boot', 'Angular', 'ClickHouse', 'OpenTelemetry', 'PostgreSQL'],
       },
       {

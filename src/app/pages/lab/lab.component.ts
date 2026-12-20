@@ -63,8 +63,7 @@ import { LAB_HOST_GROUPS, LAB_HOST_COUNT } from '../../content/lab.generated';
           Four Kubernetes clusters across two sites, all declared in one
           git repo and delivered by ArgoCD. Watched by Overwatch, a
           monitoring app I built because I stopped opening Grafana. This
-          site is served from it. Below is how it's put together, and
-          why I made the calls I made.
+          site is served from it.
         </p>
       </kc-page-hero>
 
@@ -83,8 +82,8 @@ import { LAB_HOST_GROUPS, LAB_HOST_COUNT } from '../../content/lab.generated';
       >
         <app-eyebrow slot="eyebrow" label="How it's designed" index="01" />
         <p appReveal class="mb-10 max-w-3xl font-sans text-body-md leading-relaxed text-ink-700 dark:text-taupe">
-          Four decisions shape most of the lab. Each one gave something
-          up, and that's written down too.
+          Most of the lab follows from four decisions. None of them were
+          free.
         </p>
         <div appReveal class="grid gap-6 md:grid-cols-2">
           @for (principle of principles; track principle.title) {

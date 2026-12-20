@@ -26,7 +26,7 @@ export const LAB_STATS: readonly LabStat[] = [
 export const LAB_PRINCIPLES: readonly LabPrinciple[] = [
   {
     title: 'Git is the only way in',
-    body: 'Every change to a cluster is a commit, and ArgoCD applies it. Image tags are moved by one bot that reconciles every app from its repo, so two deploys can never race each other. Dev updates on its own; prod moves only when I merge a promotion PR. The cost is that a quick fix still needs a PR. I decided that was the point.',
+    body: 'Every change to a cluster is a commit, and ArgoCD applies it. Image tags are moved by one bot that reconciles every app from its repo, so two deploys can never race each other. Dev updates on its own; prod moves only when I merge a promotion PR. Yes, a one-line fix still needs a PR. That’s the point.',
   },
   {
     title: 'A second site that can take over',

@@ -68,7 +68,7 @@
           eyebrow="Data · Streaming"
           number="01"
           title="A pipeline that doesn't flinch under burst load."
-          summary="Transactions arrive in bursts, and the aggregations behind them have a hard deadline. I scaled ahead of the bursts instead of reacting to them, pre-warmed the caches, and put retries and circuit breakers between stages, so a slow dependency queues work instead of losing it. The trade: paying for capacity that sometimes sits idle."
+          summary="Transactions arrive in bursts, and the aggregations behind them have a hard deadline. I scaled ahead of the bursts instead of reacting to them, pre-warmed the caches, and put retries and circuit breakers between stages, so a slow dependency queues work instead of losing it. We pay for capacity that sits idle between bursts, and that was worth it."
           [stack]="['Kafka', 'Spark', 'Hadoop', 'Spring Boot', 'PostgreSQL']"
         />
       </div>
