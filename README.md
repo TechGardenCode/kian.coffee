@@ -76,7 +76,7 @@ Published image: `ghcr.io/techgardencode/kian.coffee:<git-sha>` (also `:latest` 
 Fully automated — do not commit image tags anywhere.
 
 1. Push to `main` → [`.github/workflows/deployment.yml`](.github/workflows/deployment.yml) builds the app and pushes the image to GHCR.
-2. A final job fires a `repository_dispatch` (event `update-image`) to [`techgardencode/homelab`](https://github.com/techgardencode/homelab).
+2. A final job starts the image writer (`update-image-tag.yml`) in [`techgardencode/homelab`](https://github.com/techgardencode/homelab).
 3. Homelab's `update-image-tag.yml` workflow opens a promotion PR that bumps the tag under `kubernetes/clusters/kian-coffee-dev/`; merging it lets ArgoCD sync dev. Prod is promoted via a separate manual PR.
 4. ArgoCD picks up the new revision in seconds via webhook.
 
